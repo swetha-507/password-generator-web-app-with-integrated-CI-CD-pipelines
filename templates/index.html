@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Generator</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0;
+            text-align: left;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #3a8ee6;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f3f3f3;
+            border-radius: 6px;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Password Generator</h1>
+
+    <form method="post">
+        <input type="number" name="length" placeholder="Password length" min="4" max="50" required>
+
+        <label>
+            <input type="checkbox" name="uppercase"> Include Uppercase
+        </label>
+
+        <label>
+            <input type="checkbox" name="digits"> Include Numbers
+        </label>
+
+        <label>
+            <input type="checkbox" name="symbols"> Include Symbols
+        </label>
+
+        <button type="submit">Generate Password</button>
+    </form>
+
+    {% if password %}
+    <div class="result">
+        <strong>Your Password:</strong>
+        <p>{{ password }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+
